@@ -136,5 +136,6 @@
     "enabled": false
   },
   "alwaysThinkingEnabled": true,
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "model": "opus"
 }
