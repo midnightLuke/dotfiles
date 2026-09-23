@@ -87,11 +87,5 @@ fi
 # Set up fzf.
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
-# Secrets.
-export GITHUB_PERSONAL_ACCESS_TOKEN=$(op read "op://Private/GitHub/token")
-export ATLASSIAN_ACCESS_TOKEN=$(op read "op://Red Hat/Atlassian/token")
-export POLARION_API_TOKEN=$(op read "op://Red Hat/Polarion/token")
-export PYXIS_API_KEY=$(op read "op://Red Hat/Pyxis/token")
-
 # Local secrets — not committed
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
