@@ -1,1 +1,22 @@
 .zshrc.local
+
+# Claude Code: track only hand-written config; runtime state, history and org-synced skills stay local
+dot-claude/*
+!dot-claude/CLAUDE.md
+!dot-claude/settings.json
+!dot-claude/starship.toml
+!dot-claude/skills/
+dot-claude/skills/synced/
+
+# App config that holds credentials or machine-specific state
+dot-config/gh/
+dot-config/1Password/
+dot-config/AWSVPNClient/
+dot-config/containers/
+dot-config/composer/
+
+# Symlinks created by installers
+dot-local/bin/claude
+dot-local/bin/hc
+dot-local/bin/herdr-app
+dot-local/bin/herdr-core
