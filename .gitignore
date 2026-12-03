@@ -14,6 +14,8 @@ dot-config/1Password/
 dot-config/AWSVPNClient/
 dot-config/containers/
 dot-config/composer/
+dot-config/herdr-app/
+dot-config/opencode/
 
 # Symlinks created by installers
 dot-local/bin/claude
