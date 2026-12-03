@@ -21,7 +21,7 @@ Create git commits with intelligent message generation and commit-splitting anal
 3. **Analyze for commit splitting**: Review the diff to determine if changes should be split into multiple commits
 4. **Stage and commit**: Help stage and commit changes, one logical group at a time if splitting
 5. **Generate commit message**: Create a message following Conventional Commits format
-6. **Execute commit**: Run `git commit` directly with the generated message
+6. **Execute commit**: Write the message to `.git_commit_msg`, run `git commit -F .git_commit_msg`, then delete the file. Never use `$(...)`, backticks, or `-m` with shell nesting
 7. **Repeat if needed**: If splitting, return to step 4 for remaining changes
 8. **Confirm completion**: Offer to help with next steps like pushing to remote
 
