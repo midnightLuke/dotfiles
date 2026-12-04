@@ -19,6 +19,7 @@ ${env_var.CLAUDE_MODEL_NERD}\
 ${env_var.CLAUDE_CONTEXT}\
 [](bg:context_bg fg:cost_bg)\
 ${env_var.CLAUDE_COST}\
+${env_var.CLAUDE_USAGE}\
 [  ](fg:cost_bg)\
 """
 
@@ -54,6 +55,11 @@ style = "bg:context_bg fg:context"
 
 [env_var.CLAUDE_COST]
 variable = "CLAUDE_COST"
+format = "[$env_value]($style)"
+style = "bg:cost_bg fg:cost"
+
+[env_var.CLAUDE_USAGE]
+variable = "CLAUDE_USAGE"
 format = "[$env_value]($style)"
 style = "bg:cost_bg fg:cost"
 

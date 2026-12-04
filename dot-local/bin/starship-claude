@@ -9,7 +9,8 @@
 # - `CLAUDE_MODEL` - Short model name with icon (haiku/sonnet/opus)
 # - `CLAUDE_MODEL_NERD` - Model with version (e.g., "󱚦 opus 4.5")
 # - `CLAUDE_CONTEXT` - Context window usage percentage (left-padded, e.g., "15%")
-# - `CLAUDE_COST` - Formatted session cost (e.g., "$0.71")
+# - `CLAUDE_COST` - Formatted session cost (e.g., "$0.71"); unset on a subscription
+# - `CLAUDE_USAGE` - Subscription rate-limit usage (e.g., "5h 23% 7d 41%"); unset on API billing
 # - `CLAUDE_SUMMARY` - Session summary extracted from transcript
 # - `CLAUDE_STAR` - Star character for prompt decoration
 #
@@ -166,13 +167,16 @@ if command -v jq >/dev/null 2>&1 && [ -n "$payload" ]; then
       (if .context_window.current_usage == null then "" else (.context_window.current_usage.cache_read_input_tokens // 0) end), # 21
       # Computed values (indexes 22-23)
       (.model.display_name // .model.id // ""),                     # 22 - raw_model
-      (.workspace.current_dir // .workspace.project_dir // .cwd // "") # 23 - dir
+      (.workspace.current_dir // .workspace.project_dir // .cwd // ""), # 23 - dir
+      # Subscription rate limits (indexes 24-25) - absent when billed via API
+      (.rate_limits.five_hour.used_percentage // "" | if . == "" then . else round end), # 24
+      (.rate_limits.seven_day.used_percentage // "" | if . == "" then . else round end)  # 25
     ] | .[]
   ')"
 
   # Parse jq output into an array (one element per line)
   # Initialize with defaults to handle partial/failed jq output
-  values=("" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "")
+  values=("" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "")
 
   # Only parse if jq produced output
   if [ -n "$jq_output" ]; then
@@ -250,10 +254,15 @@ if command -v jq >/dev/null 2>&1 && [ -n "$payload" ]; then
   fi
 
   #
-  # Cost: format as $X.XX (only if we have a value)
+  # Usage vs cost: on a subscription, show rate-limit usage (e.g. "5h 23% 7d 41%");
+  # otherwise show session cost as $X.XX. Only one of the two is exported.
   #
+  five_hour="${values[24]:-}"
+  seven_day="${values[25]:-}"
   raw_cost="${values[8]:-}"
-  if [ -n "$raw_cost" ]; then
+  if [ -n "$five_hour" ] || [ -n "$seven_day" ]; then
+    export CLAUDE_USAGE="5h ${five_hour:-?}% 7d ${seven_day:-?}%"
+  elif [ -n "$raw_cost" ]; then
     export CLAUDE_COST="$(printf '$%.2f' "$raw_cost")"
   fi
 
